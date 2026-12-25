@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorubi Gizlilik Politikası</title>
+<meta name="claude:search" content="Sorubi adlı çocuk ekran süresi uygulamasının gizlilik politikası. Uygulamanın veri toplamadığını, internet izni olmadığını, telefonda tutulan bilgileri ve istenen izinlerin nedenlerini anlatır. Sarı ve mor renkli, okunaklı tek sayfalık bir belge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16102b);--ink:light-dark(#1e0b45,#f1ecff);--soft:light-dark(#4a3d6b,#c9bfe6);--sun:#ffe224;--grape:#5b2ee0;--card:light-dark(#f4f0ff,#221a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sun);color:#1e0b45;padding:48px 20px 40px}
+header div,main{max-width:720px;margin:0 auto}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(34px,7vw,50px);margin:0 0 12px}
+header p{margin:0;font-size:18px;max-width:60ch}
+.tarih{margin-top:14px;font-size:15px;opacity:.8}
+main{padding:32px 20px 64px}
+h2{font-size:26px;margin:40px 0 12px;color:var(--grape)}
+:root[data-theme=dark] h2{color:#b9a3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#b9a3ff}}
+.ozet{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.ozet li{background:var(--card);border-radius:18px;padding:16px 18px}
+.ozet b{display:block;font-family:Fredoka,sans-serif;font-weight:500;font-size:20px}
+ul{padding-left:1.2em}li{margin:8px 0}
+li span{color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+footer{border-top:2px solid var(--card);margin-top:48px;padding-top:20px;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Sorubi Gizlilik Politikası</h1>
+<p>Sorubi, 3-12 yaş arası çocuklar için bir ekran süresi kapısıdır. Ebeveynin seçtiği uygulamalar açıldığında çocuğa sesli bir soru ya da kısa bir oyun gösterir.</p>
+<p class="tarih">Son güncelleme: 25 Aralık 2026</p>
+</div></header>
+<main>
+<h2>Kısa özet</h2>
+<ul class="ozet">
+<li><b>Veri toplamaz</b>Sorubi hiçbir kişisel veri toplamaz, hiçbir yere göndermez.</li>
+<li><b>İnternet izni yok</b>Uygulama internete bağlanamaz, bu yüzden telefondan dışarı veri gönderemez.</li>
+<li><b>Reklam yok</b>Üçüncü taraf analiz ya da takip aracı da yoktur.</li>
+<li><b>Hesap yok</b>Ad, e-posta ya da telefon numarası istenmez.</li>
+</ul>
+
+<h2>Telefonda tutulan bilgiler</h2>
+<p>Aşağıdakiler yalnızca telefonun içinde, Sorubi'nin kendi alanında saklanır. Uygulama silinince hepsi silinir.</p>
+<ul>
+<li>Ebeveynin seçtiği ayarlar: çocuğun yaşı, soru aralığı, süre ve kilitlenecek uygulamaların listesi.</li>
+<li>Ebeveyn PIN'i. Düz yazı olarak değil, geri çevrilemeyen tuzlu bir özet (SHA-256) olarak tutulur.</li>
+<li>Bugünün özeti: açılan kapı, doğru tur ve yanlış dokunuş sayısı. Gün değişince sıfırlanır.</li>
+<li>Son çıkan soru türleri. Aynı sorunun art arda gelmemesi için tutulur.</li>
+<li>Son "Şimdi dene" sonucu ve Sorubi'nin arka planda çalıştığını gösteren son zaman. Telefon Sorubi'yi kapatırsa ebeveyni uyarmak için kullanılır.</li>
+</ul>
+
+<h2>İzinler ve nedenleri</h2>
+<ul>
+<li><b>Kullanım erişimi</b> <span>(PACKAGE_USAGE_STATS)</span>: Ekranda o an hangi uygulamanın açık olduğunu görmek için. Kullanım bilgisi kaydedilmez, saklanmaz, paylaşılmaz. Sadece o an seçili bir uygulama mı açık diye bakılır.</li>
+<li><b>Diğer uygulamaların üstünde gösterme</b> <span>(SYSTEM_ALERT_WINDOW)</span>: Soru ekranını kilitli uygulamanın önüne getirmek için.</li>
+<li><b>Ön plan hizmeti ve bildirim</b>: Sorubi açıkken izlemenin sürmesi, ebeveynin bunu bildirimde görmesi ve telefon Sorubi'yi kapatırsa ebeveynin uyarılması için.</li>
+<li><b>Açılışta başlama</b> <span>(RECEIVE_BOOT_COMPLETED)</span>: Telefon yeniden başlarsa ya da Sorubi güncellenirse, süre dolmamışsa kilidin devam etmesi için.</li>
+</ul>
+
+<h2>Çocukların gizliliği</h2>
+<p>Sorubi, çocuklardan hiçbir bilgi istemez ve toplamaz. Sorular ve oyunlar tamamen telefonda çalışır. Sesli okuma için telefonun kendi metin okuma motoru kullanılır.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse, yeni hâli bu sayfada yayınlanır ve üstteki tarih güncellenir.</p>
+
+<h2>İletişim</h2>
+<p>Sorular için: <a href="mailto:ulasylmz277@gmail.com">ulasylmz277@gmail.com</a></p>
+
+<footer>Sorubi · Android uygulaması</footer>
+</main>
+</body>
+</html>
